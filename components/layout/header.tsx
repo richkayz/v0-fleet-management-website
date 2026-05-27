@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Menu, X, ChevronDown } from "lucide-react"
@@ -24,17 +25,15 @@ export function Header() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 lg:h-20 items-center justify-between">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-3">
-              <div className="relative">
-                <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-xl bg-gradient-to-br from-emerald to-emerald-glow flex items-center justify-center">
-                  <span className="text-white font-bold text-lg lg:text-xl">N</span>
-                </div>
-                <div className="absolute -inset-1 rounded-xl bg-emerald/20 blur-lg -z-10" />
-              </div>
-              <div className="hidden sm:block">
-                <p className="font-semibold text-foreground text-sm lg:text-base tracking-tight">NAVITREK</p>
-                <p className="text-[10px] lg:text-xs text-muted-foreground tracking-widest">SOLUTIONS LTD</p>
-              </div>
+            <Link href="/" className="flex items-center">
+              <Image
+                src="/images/navitrek-logo.png"
+                alt="NAVITREK Solutions Ltd"
+                width={180}
+                height={50}
+                className="h-10 lg:h-12 w-auto"
+                priority
+              />
             </Link>
 
             {/* Desktop Navigation */}

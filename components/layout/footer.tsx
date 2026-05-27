@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 import { MapPin, Phone, Mail, Clock, Linkedin, Twitter, Facebook, Youtube } from "lucide-react"
 
 const navigation = {
@@ -32,14 +33,14 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12">
           {/* Brand Column */}
           <div className="lg:col-span-2">
-            <Link href="/" className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald to-emerald-glow flex items-center justify-center">
-                <span className="text-white font-bold text-xl">N</span>
-              </div>
-              <div>
-                <p className="font-semibold text-foreground tracking-tight">NAVITREK</p>
-                <p className="text-xs text-muted-foreground tracking-widest">SOLUTIONS LTD</p>
-              </div>
+            <Link href="/" className="flex items-center mb-6">
+              <Image
+                src="/images/navitrek-logo.png"
+                alt="NAVITREK Solutions Ltd"
+                width={200}
+                height={55}
+                className="h-14 w-auto"
+              />
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed mb-6 max-w-sm">
               Intelligent Fleet Visibility. Precision Fuel Control. Real-Time Transport Intelligence.
