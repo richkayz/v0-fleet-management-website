@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { motion } from "framer-motion"
 import { Camera, Eye, AlertCircle, Cloud, UserCheck, Shield, ArrowRight } from "lucide-react"
 
@@ -61,6 +62,17 @@ export function DashCamerasSection() {
               Get Started
               <ArrowRight className="h-4 w-4" />
             </Link>
+            
+            {/* Dash Camera Image */}
+            <div className="mt-8 relative rounded-xl overflow-hidden h-48">
+              <Image
+                src="/images/dash-camera.jpg"
+                alt="AI-powered dash camera system"
+                fill
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-graphite/60 to-transparent" />
+            </div>
           </motion.div>
 
           {/* Features Grid */}

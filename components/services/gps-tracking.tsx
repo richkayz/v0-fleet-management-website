@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { motion } from "framer-motion"
 import { MapPin, Navigation, Map, Bell, Clock, Route, Shield, BarChart3, ArrowRight } from "lucide-react"
 
@@ -61,6 +62,17 @@ export function GPSTrackingSection() {
               Get Started
               <ArrowRight className="h-4 w-4" />
             </Link>
+            
+            {/* GPS Device Image */}
+            <div className="mt-8 relative rounded-xl overflow-hidden h-48">
+              <Image
+                src="/images/gps-tracker-device.jpg"
+                alt="Professional GPS tracking device"
+                fill
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-graphite/60 to-transparent" />
+            </div>
           </motion.div>
 
           {/* Features Grid */}

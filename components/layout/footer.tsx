@@ -48,11 +48,11 @@ export function Footer() {
             <div className="space-y-3">
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
                 <MapPin className="h-4 w-4 text-emerald flex-shrink-0" />
-                <span>Nairobi, Kenya</span>
+                <span>Kampala, Uganda</span>
               </div>
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
                 <Phone className="h-4 w-4 text-emerald flex-shrink-0" />
-                <span>+254 700 000 000</span>
+                <span>+256 702 344 554</span>
               </div>
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
                 <Mail className="h-4 w-4 text-emerald flex-shrink-0" />

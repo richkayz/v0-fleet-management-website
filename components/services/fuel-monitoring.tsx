@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { motion } from "framer-motion"
 import { Fuel, Droplets, AlertTriangle, TrendingDown, FileText, Gauge, ArrowRight } from "lucide-react"
 
@@ -88,6 +89,17 @@ export function FuelMonitoringSection() {
               Get Started
               <ArrowRight className="h-4 w-4" />
             </Link>
+            
+            {/* Fuel Monitoring Image */}
+            <div className="mt-8 relative rounded-xl overflow-hidden h-48">
+              <Image
+                src="/images/fuel-monitoring.jpg"
+                alt="Fuel monitoring sensor installation"
+                fill
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent" />
+            </div>
           </motion.div>
         </div>
       </div>

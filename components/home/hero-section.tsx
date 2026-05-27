@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { motion } from "framer-motion"
 import { ArrowRight, Play, MapPin, Fuel, Gauge, Shield } from "lucide-react"
 
@@ -130,30 +131,18 @@ export function HeroSection() {
                   </div>
                 </div>
 
-                {/* Map Placeholder */}
-                <div className="relative h-48 lg:h-56 rounded-xl bg-secondary/50 overflow-hidden mb-6">
+                {/* Map with Fleet Image */}
+                <div className="relative h-48 lg:h-56 rounded-xl overflow-hidden mb-6">
+                  <Image
+                    src="/images/hero-fleet.jpg"
+                    alt="Fleet of commercial trucks on African highway"
+                    fill
+                    className="object-cover"
+                    priority
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-graphite/80 to-transparent" />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="relative">
-                      {/* Animated Routes */}
-                      <svg className="w-full h-full absolute inset-0" viewBox="0 0 300 200">
-                        <motion.path
-                          d="M 30 150 Q 80 80 150 100 T 270 50"
-                          stroke="url(#routeGradient)"
-                          strokeWidth="2"
-                          fill="none"
-                          strokeDasharray="5,5"
-                          initial={{ pathLength: 0 }}
-                          animate={{ pathLength: 1 }}
-                          transition={{ duration: 2, repeat: Infinity }}
-                        />
-                        <defs>
-                          <linearGradient id="routeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stopColor="#22c55e" />
-                            <stop offset="100%" stopColor="#10b981" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                      
+                    <div className="relative w-full h-full">
                       {/* Vehicle Markers */}
                       <motion.div
                         className="absolute top-8 left-12 w-8 h-8 rounded-full bg-emerald flex items-center justify-center shadow-lg"

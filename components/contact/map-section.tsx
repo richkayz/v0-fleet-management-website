@@ -16,7 +16,7 @@ export function MapSection() {
             Find Us
           </h2>
           <p className="mt-2 text-muted-foreground">
-            Visit our office in Westlands, Nairobi
+            Visit our office in Kampala, Uganda
           </p>
         </motion.div>
 
@@ -28,7 +28,7 @@ export function MapSection() {
         >
           <div className="relative w-full h-[400px] lg:h-[500px]">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15955.277444357953!2d36.80119873476562!3d-1.2635746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f17366f6f2b9b%3A0xc5f0234c33c30e5e!2sWestlands%2C%20Nairobi!5e0!3m2!1sen!2ske!4v1700000000000!5m2!1sen!2ske"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127635.78654477553!2d32.54199554335938!3d0.3475964!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbc0f90c93183%3A0x53b3ed3e84d48!2sKampala%2C%20Uganda!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
               width="100%"
               height="100%"
               style={{ border: 0, filter: "invert(90%) hue-rotate(180deg)" }}

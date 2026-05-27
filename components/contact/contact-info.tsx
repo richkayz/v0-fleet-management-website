@@ -7,12 +7,12 @@ const contactDetails = [
   {
     icon: MapPin,
     title: "Visit Our Office",
-    details: ["Westlands, Nairobi", "Kenya"],
+    details: ["Kampala", "Uganda"],
   },
   {
     icon: Phone,
     title: "Call Us",
-    details: ["+254 700 000 000", "+254 711 000 000"],
+    details: ["+256 702 344 554"],
   },
   {
     icon: Mail,
@@ -67,7 +67,7 @@ export function ContactInfo() {
         
         {/* WhatsApp CTA */}
         <a
-          href="https://wa.me/254700000000?text=Hello%20NAVITREK%2C%20I%20would%20like%20to%20inquire%20about%20your%20fleet%20management%20solutions."
+          href="https://wa.me/256702344554?text=Hello%20NAVITREK%2C%20I%20would%20like%20to%20inquire%20about%20your%20fleet%20management%20solutions."
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-4 p-4 glass rounded-xl hover:bg-secondary/30 transition-colors group"
