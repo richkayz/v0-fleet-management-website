@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { motion } from "framer-motion"
 import { Target, Eye, TrendingDown, Expand, Shield, Headphones } from "lucide-react"
 
@@ -82,6 +83,23 @@ export function WhyChooseUsSection() {
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
               NAVITREK Solutions Ltd combines cutting-edge technology with industry expertise to deliver fleet management solutions that drive measurable results for transport operations of any scale.
             </p>
+            
+            {/* Image */}
+            <div className="mt-8 relative rounded-2xl overflow-hidden h-64">
+              <Image
+                src="/images/control-room.jpg"
+                alt="Fleet management control room with monitoring screens"
+                fill
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-graphite/80 via-transparent to-transparent" />
+              <div className="absolute bottom-4 left-4 right-4">
+                <div className="glass rounded-xl p-4">
+                  <p className="text-sm font-medium text-foreground">24/7 Fleet Monitoring Center</p>
+                  <p className="text-xs text-muted-foreground">Real-time oversight of your entire fleet</p>
+                </div>
+              </div>
+            </div>
             
             {/* Key Metrics */}
             <div className="mt-10 grid grid-cols-3 gap-6">

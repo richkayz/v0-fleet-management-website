@@ -8,35 +8,45 @@ import { ArrowRight, Play, MapPin, Fuel, Gauge, Shield } from "lucide-react"
 export function HeroSection() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 lg:pt-20">
-      {/* Animated Background */}
-      <div className="absolute inset-0 bg-background">
-        {/* Grid Pattern */}
-        <div 
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-            backgroundSize: '50px 50px'
-          }}
+      {/* Background Image */}
+      <div className="absolute inset-0">
+        <Image
+          src="/images/hero-fleet.jpg"
+          alt="Fleet of commercial trucks"
+          fill
+          className="object-cover"
+          priority
         />
-        
-        {/* Animated Orbs */}
-        <motion.div
-          className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full bg-emerald/5 blur-3xl"
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.5, 0.3],
-          }}
-          transition={{ duration: 8, repeat: Infinity }}
-        />
-        <motion.div
-          className="absolute bottom-1/4 left-1/4 w-80 h-80 rounded-full bg-gold/5 blur-3xl"
-          animate={{
-            scale: [1.2, 1, 1.2],
-            opacity: [0.2, 0.4, 0.2],
-          }}
-          transition={{ duration: 10, repeat: Infinity }}
-        />
+        <div className="absolute inset-0 bg-gradient-to-r from-graphite via-graphite/95 to-graphite/70" />
+        <div className="absolute inset-0 bg-gradient-to-t from-graphite via-transparent to-graphite/50" />
       </div>
+      
+      {/* Grid Pattern Overlay */}
+      <div 
+        className="absolute inset-0 opacity-[0.03]"
+        style={{
+          backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+          backgroundSize: '50px 50px'
+        }}
+      />
+      
+      {/* Animated Orbs */}
+      <motion.div
+        className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full bg-emerald/10 blur-3xl"
+        animate={{
+          scale: [1, 1.2, 1],
+          opacity: [0.3, 0.5, 0.3],
+        }}
+        transition={{ duration: 8, repeat: Infinity }}
+      />
+      <motion.div
+        className="absolute bottom-1/4 left-1/4 w-80 h-80 rounded-full bg-gold/10 blur-3xl"
+        animate={{
+          scale: [1.2, 1, 1.2],
+          opacity: [0.2, 0.4, 0.2],
+        }}
+        transition={{ duration: 10, repeat: Infinity }}
+      />
 
       {/* Content */}
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-24">
@@ -131,16 +141,15 @@ export function HeroSection() {
                   </div>
                 </div>
 
-                {/* Map with Fleet Image */}
+                {/* Dashboard Image */}
                 <div className="relative h-48 lg:h-56 rounded-xl overflow-hidden mb-6">
                   <Image
-                    src="/images/hero-fleet.jpg"
-                    alt="Fleet of commercial trucks on African highway"
+                    src="/images/dashboard-preview.jpg"
+                    alt="Fleet management dashboard with GPS tracking"
                     fill
                     className="object-cover"
-                    priority
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-graphite/80 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-graphite/60 to-transparent" />
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="relative w-full h-full">
                       {/* Vehicle Markers */}

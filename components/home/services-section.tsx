@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { motion } from "framer-motion"
 import { MapPin, Fuel, Camera, Gauge, Wrench, ArrowRight } from "lucide-react"
 
@@ -12,6 +13,7 @@ const services = [
     features: ["Live Location", "Route History", "Geofencing", "Speed Alerts"],
     href: "/services#gps-tracking",
     color: "emerald",
+    image: "/images/gps-tracker-device.jpg",
   },
   {
     icon: Fuel,
@@ -20,6 +22,7 @@ const services = [
     features: ["99.5% Accuracy", "Theft Detection", "Consumption Analytics", "Cost Reports"],
     href: "/services#fuel-monitoring",
     color: "gold",
+    image: "/images/fuel-monitoring.jpg",
   },
   {
     icon: Camera,
@@ -28,6 +31,7 @@ const services = [
     features: ["HD Recording", "AI Analysis", "Driver Scoring", "Cloud Storage"],
     href: "/services#dash-cameras",
     color: "emerald",
+    image: "/images/dash-camera.jpg",
   },
   {
     icon: Gauge,
@@ -36,6 +40,7 @@ const services = [
     features: ["Live Dashboard", "Maintenance Alerts", "Performance KPIs", "Custom Reports"],
     href: "/services#telematics",
     color: "gold",
+    image: "/images/dashboard-preview.jpg",
   },
   {
     icon: Wrench,
@@ -44,6 +49,7 @@ const services = [
     features: ["Immobilizers", "Sensors", "Communication", "Installation"],
     href: "/services#accessories",
     color: "emerald",
+    image: "/images/service-technician.jpg",
   },
 ]
 
@@ -108,47 +114,59 @@ export function ServicesSection() {
               <motion.div
                 key={service.title}
                 variants={itemVariants}
-                className={`group relative glass rounded-2xl p-6 lg:p-8 hover:bg-secondary/30 transition-colors ${
+                className={`group relative glass rounded-2xl overflow-hidden hover:bg-secondary/30 transition-colors ${
                   index === 4 ? "lg:col-start-2" : ""
                 }`}
               >
-                {/* Icon */}
-                <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-6 ${
-                  isGold ? "bg-gold/10" : "bg-emerald/10"
-                }`}>
-                  <Icon className={`h-7 w-7 ${isGold ? "text-gold" : "text-emerald"}`} />
+                {/* Image */}
+                <div className="relative h-40 overflow-hidden">
+                  <Image
+                    src={service.image}
+                    alt={service.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-graphite to-transparent" />
+                  {/* Icon Badge */}
+                  <div className={`absolute bottom-4 left-4 w-12 h-12 rounded-xl flex items-center justify-center ${
+                    isGold ? "bg-gold/20" : "bg-emerald/20"
+                  } backdrop-blur-sm`}>
+                    <Icon className={`h-6 w-6 ${isGold ? "text-gold" : "text-emerald"}`} />
+                  </div>
                 </div>
 
                 {/* Content */}
-                <h3 className="text-xl font-semibold text-foreground mb-3">
-                  {service.title}
-                </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                  {service.description}
-                </p>
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold text-foreground mb-3">
+                    {service.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+                    {service.description}
+                  </p>
 
-                {/* Features */}
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {service.features.map((feature) => (
-                    <span
-                      key={feature}
-                      className="px-3 py-1 text-xs font-medium text-muted-foreground bg-secondary/50 rounded-full"
-                    >
-                      {feature}
-                    </span>
-                  ))}
+                  {/* Features */}
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {service.features.map((feature) => (
+                      <span
+                        key={feature}
+                        className="px-3 py-1 text-xs font-medium text-muted-foreground bg-secondary/50 rounded-full"
+                      >
+                        {feature}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Link */}
+                  <Link
+                    href={service.href}
+                    className={`inline-flex items-center gap-2 text-sm font-medium transition-colors ${
+                      isGold ? "text-gold hover:text-gold/80" : "text-emerald hover:text-emerald/80"
+                    }`}
+                  >
+                    Learn More
+                    <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                  </Link>
                 </div>
-
-                {/* Link */}
-                <Link
-                  href={service.href}
-                  className={`inline-flex items-center gap-2 text-sm font-medium transition-colors ${
-                    isGold ? "text-gold hover:text-gold/80" : "text-emerald hover:text-emerald/80"
-                  }`}
-                >
-                  Learn More
-                  <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                </Link>
               </motion.div>
             )
           })}
